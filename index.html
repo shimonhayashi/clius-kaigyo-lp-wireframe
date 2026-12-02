@@ -43,16 +43,16 @@
     backdrop-filter: blur(8px);
   }
   .header-inner {
-    max-width: 1160px;
+    max-width: 1240px;
     margin: 0 auto;
-    padding: 12px 20px;
+    padding: 12px 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
   }
-  .brand-logo { display: flex; align-items: center; gap: 10px; }
-  .brand-logo img { height: 28px; width: auto; }
+  .brand-logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .brand-logo img { height: 26px; width: auto; }
   .brand-sub {
     font-size: 11px;
     font-weight: 700;
@@ -62,9 +62,18 @@
     border-radius: 4px;
     white-space: nowrap;
   }
-  nav { display: flex; gap: 20px; font-size: 13px; font-weight: 700; color: var(--muted); }
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  nav a { white-space: nowrap; }
   nav a:hover { color: var(--brand); }
-  .header-actions { display: flex; gap: 8px; align-items: center; }
+  .header-actions { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
 
   /* Buttons */
   .btn {
@@ -109,7 +118,7 @@
     background: linear-gradient(135deg, #005891 0%, #0076bf 55%, #0ea5e9 100%);
     color: #fff;
   }
-  .sec-head { text-align: center; max-width: 760px; margin: 0 auto 44px; }
+  .sec-head { text-align: center; max-width: 960px; margin: 0 auto 44px; }
   .sec-eyebrow {
     display: inline-block;
     font-size: 12px;
@@ -125,8 +134,9 @@
     background: rgba(255, 255, 255, 0.18);
     color: #fff;
   }
-  h2 { font-size: 30px; line-height: 1.35; letter-spacing: -0.01em; margin-bottom: 14px; }
-  .sec-lead { font-size: 15px; color: var(--muted); }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  h2 { font-size: clamp(22px, 2.3vw, 28px); line-height: 1.35; letter-spacing: -0.01em; margin-bottom: 14px; }
+  .sec-lead { font-size: 15px; color: var(--muted); max-width: 760px; margin: 0 auto; }
   section.brand-band .sec-lead { color: rgba(255, 255, 255, 0.9); }
 
   /* Hero */
@@ -154,8 +164,8 @@
   }
   .pill.accent { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
   .hero h1 {
-    font-size: 36px;
-    line-height: 1.3;
+    font-size: clamp(24px, 2.6vw, 33px);
+    line-height: 1.35;
     letter-spacing: -0.02em;
     color: #0f172a;
     margin-bottom: 16px;
@@ -628,14 +638,16 @@
   }
   footer img { height: 22px; margin: 0 auto 12px; filter: brightness(0) invert(1); opacity: 0.9; }
 
-  @media (max-width: 960px) {
+  @media (max-width: 1120px) {
     nav { display: none; }
+  }
+  @media (max-width: 960px) {
     .hero-grid, .video-feature, .ai-grid, .grid-2, .grid-3, .timeline, .step-grid, .case-grid {
       grid-template-columns: 1fr;
     }
     .pain-grid { grid-template-columns: repeat(2, 1fr); }
-    .hero h1 { font-size: 27px; }
-    h2 { font-size: 23px; }
+    .hero h1 { font-size: 26px; }
+    h2 { font-size: 22px; }
     section { padding: 56px 0; }
   }
   @media (max-width: 600px) {
@@ -656,13 +668,13 @@
       <span class="brand-sub">新規開業・承継</span>
     </a>
     <nav>
-      <a href="#one-op">少人数・ワンオペ</a>
-      <a href="#voices">開業体験談・動画</a>
+      <a href="#one-op">ワンオペ</a>
+      <a href="#voices">体験談・動画</a>
       <a href="#orca">ORCA連動</a>
-      <a href="#ai-soap">AI音声カルテ</a>
-      <a href="#trial">開業前トライアル</a>
+      <a href="#ai-soap">AI音声</a>
+      <a href="#trial">無料トライアル</a>
       <a href="#succession">承継・連携</a>
-      <a href="#faq">よくある質問</a>
+      <a href="#faq">FAQ</a>
     </nav>
     <div class="header-actions">
       <a href="#cv-form" class="btn btn-outline" onclick="selectPurpose('trial')">無料トライアル</a>
@@ -797,7 +809,7 @@
   <div class="container">
     <div class="sec-head">
       <span class="sec-eyebrow">INTERVIEW &amp; CASE STUDIES</span>
-      <h2>少人数開業・新規開業を実現した先生のリアルな体験談</h2>
+      <h2>少人数・新規開業を実現した先生のリアルな体験談</h2>
       <p class="sec-lead">「本当に少人数で回るのか？」「開院後にどんな変化があったか？」実際に開業・運営されている先生方の声をご紹介します。</p>
     </div>
 
@@ -859,7 +871,7 @@
   <div class="container">
     <div class="sec-head">
       <span class="sec-eyebrow">ORCA INTEGRATION</span>
-      <h2>ORCA連動×二重チェックで、レセプト算定漏れ・返戻リスクを軽減</h2>
+      <h2>ORCA連動×二重チェックで、レセプト算定漏れを防止</h2>
       <p class="sec-lead">他社クラウド電子カルテとの比較で最も評価されるポイント。診療報酬改定への迅速な対応と、窓口一本化の導入サポートをご提供します。</p>
     </div>
     <div class="grid-3">
@@ -964,7 +976,7 @@
   <div class="container">
     <div class="sec-head">
       <span class="sec-eyebrow">INTEGRATION &amp; MIGRATION</span>
-      <h2>豊富な外部機器連携 ＆ 事業承継・他社カルテからの乗り換え</h2>
+      <h2>豊富な外部機器連携 ＆ 事業承継・他社カルテ乗り換え</h2>
       <p class="sec-lead">診療科ごとの専用機器との柔軟な連携から、事業承継時の紙カルテ電子化・他社カルテ移行まで幅広くサポートします。</p>
     </div>
     <div class="grid-2">
